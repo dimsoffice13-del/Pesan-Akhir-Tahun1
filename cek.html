@@ -1,0 +1,28 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cek sistem</title>
+<link rel="stylesheet" href="style.css"><main><div class="card"><h2>Cek sistem</h2><p class="muted">Jalankan sebelum pasanganmu mengisi. Makan waktu sekitar 1 menit.</p><button id="go">Mulai cek</button><div id="out" class="pre"></div></div></main>
+<script src="config.js"></script>
+<script type="module">
+import * as X from "./crypto.js"; import * as S from "./store.js";
+const out=document.getElementById("out"), log=m=>out.textContent+=m+"\n";
+document.getElementById("go").onclick=async e=>{
+  e.target.disabled=true; out.textContent="";
+  try{
+    log("1) Membuat kunci waktu 30 detik…");
+    const c=await X.timeLock("halo", Date.now()+30000);
+    let early=false; try{ await X.timeUnlock(c); early=true; }catch{}
+    if(early) throw new Error("kunci terbuka terlalu cepat");
+    log("   ✅ masih terkunci. Menunggu 45 detik…");
+    await new Promise(r=>setTimeout(r,45000));
+    if(await X.timeUnlock(c)!=="halo") throw new Error("hasil buka salah");
+    log("   ✅ terbuka tepat waktu");
+    if(S.DEMO) log("2) ⚠️ config.js belum diisi: masih mode coba-coba");
+    else{
+      log("2) Mengecek database…"); await S.getRooms(); await S.getReplies(); log("   ✅ database siap");
+      log("3) Mengecek penyimpanan foto…");
+      const p=await S.upload(new Uint8Array([1,2,3])); if((await S.download(p)).length!==3) throw new Error("file tidak utuh");
+      log("   ✅ penyimpanan siap\n\nSEMUA SIAP 🎉");
+    }
+  }catch(err){ log("❌ GAGAL: "+(err.message||err)); }
+  e.target.disabled=false;
+};
+</script></html>
