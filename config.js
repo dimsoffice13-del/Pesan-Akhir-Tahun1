@@ -1,6 +1,6 @@
 // Cukup isi 2 baris pertama (lihat PANDUAN.md). Kosong = mode coba-coba.
 window.CONFIG = {
-  SUPABASE_URL: "https://djfcgssrcsrayeriuxoa.supabase.co/rest/v1/",   // contoh: "https://abcd.supabase.co"
+  SUPABASE_URL: "https://djfcgssrcsrayeriuxoa.supabase.co",   // contoh: "https://abcd.supabase.co"
   SUPABASE_KEY: "sb_publishable_LwilzHvX4yBVo1oRiZEieA_v7MR4jLh",   // "anon" / "publishable" key. JANGAN pakai service_role / secret key.
 
   JUDUL: "Langit Kita",
