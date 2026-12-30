@@ -1,6 +1,7 @@
 const C = window.CONFIG;
 export const DEMO = !C.SUPABASE_URL || !C.SUPABASE_KEY;
-const base = (C.SUPABASE_URL||"").replace(/\/+$/,"");
+// buang spasi dan apa pun setelah ".supabase.co" (mis. /rest/v1/)
+const base = DEMO ? "" : new URL(C.SUPABASE_URL.trim()).origin;
 const head = extra => ({apikey:C.SUPABASE_KEY, ...(C.SUPABASE_KEY.startsWith("eyJ")?{Authorization:"Bearer "+C.SUPABASE_KEY}:{}), ...extra});
 async function req(path, opt={}){
   const r = await fetch(base+path, {...opt, headers:head(opt.headers)});
